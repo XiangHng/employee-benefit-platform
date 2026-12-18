@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Employee Benefits Decision Platform</title>
+  <meta name="description" content="Compare fully insured, self-funded, level-funded and group captive health plans. Synthetic data." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+  <style>
+    html, body { background: #F4EFE4; margin: 0; }
+    #loading { font-family: 'Iowan Old Style', Palatino, Georgia, serif; max-width: 34rem; margin: 16vh auto; padding: .6rem 1rem 0; color: #1E2823; border-top: 3px solid #1E2823; }
+    #loading h2 { font-weight: 600; letter-spacing: -.01em; margin: .9rem 0 .5rem; }
+    #loading p { line-height: 1.5; }
+    #loading small { color: #5E665F; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <h2>Employee Benefits Decision Platform</h2>
+    <p>Loading the model into your browser. The first visit takes about 20 to 60 seconds; later visits are faster.</p>
+    <small>All claims are synthetic. Nothing you enter leaves your device.</small>
+  </div>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    const files = Object.fromEntries(["app.py", "engine.py", "model.py", "benchmark.py", "theme.py", "data/CPIMEDSL.csv", "data/meps_state_2025.csv", "data/meps_size_2024.csv"].map((f) => [f, { url: "./" + f }]));
+    mount(
+      {
+        requirements: ["numpy", "pandas", "statsmodels", "jinja2"],
+        entrypoint: "app.py",
+        files,
+        streamlitConfig: {"theme.base": "light", "theme.primaryColor": "#2C5A4C", "theme.backgroundColor": "#F4EFE4", "theme.secondaryBackgroundColor": "#EAE3D2", "theme.textColor": "#1E2823", "client.toolbarMode": "viewer"},
+      },
+      document.getElementById("root"),
+    ).then(() => document.getElementById("loading").remove())
+     .catch((e) => { document.getElementById("loading").innerHTML = "<h3>Could not start</h3><pre>" + e + "</pre>"; });
+  </script>
+</body>
+</html>
